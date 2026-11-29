@@ -57,6 +57,18 @@ public class GeminiClient {
      * @return texto de la respuesta, o vacío si Gemini no devolvió contenido
      */
     public Optional<String> generate(String systemPrompt, List<Turn> turns) {
+        return generate(systemPrompt, turns, false);
+    }
+
+    /**
+     * Igual que {@link #generate(String, List)}, pero pide a Gemini que responda solo con JSON.
+     * Lo usan las funciones de IA que necesitan datos estructurados (resúmenes, recomendaciones, búsqueda).
+     */
+    public Optional<String> generateJson(String systemPrompt, String userText) {
+        return generate(systemPrompt, List.of(new Turn("user", userText)), true);
+    }
+
+    private Optional<String> generate(String systemPrompt, List<Turn> turns, boolean jsonOutput) {
         ObjectNode body = mapper.createObjectNode();
 
         body.putObject("systemInstruction").putArray("parts").addObject().put("text", systemPrompt);
@@ -71,6 +83,9 @@ public class GeminiClient {
         ObjectNode config = body.putObject("generationConfig");
         config.put("temperature", 0.3);
         config.put("maxOutputTokens", 2048);
+        if (jsonOutput) {
+            config.put("responseMimeType", "application/json");
+        }
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
