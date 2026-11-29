@@ -71,7 +71,6 @@ public class GeminiClient {
         ObjectNode config = body.putObject("generationConfig");
         config.put("temperature", 0.3);
         config.put("maxOutputTokens", 2048);
-        config.putObject("thinkingConfig").put("thinkingBudget", 0);
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
