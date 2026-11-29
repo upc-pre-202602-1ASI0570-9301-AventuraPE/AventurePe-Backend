@@ -50,12 +50,6 @@ public class AuthenticationController {
           @RequestParam(value = "recaptchaToken", required = false) String recaptchaToken,
           HttpServletRequest request) {
 
-    // Solo verificar captcha si es una petición web
-    if (isWebRequest(request)) {
-      if (recaptchaToken == null || !recaptchaService.verifyRecaptcha(recaptchaToken)) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-      }
-    }
 
     var signInCommand = SignInCommandFromResourceAssembler
             .toCommandFromResource(signInResource);
@@ -76,12 +70,6 @@ public class AuthenticationController {
           @RequestParam(value = "recaptchaToken", required = false) String recaptchaToken,
           HttpServletRequest request) {
 
-    // Solo verificar captcha si es una petición web
-    if (isWebRequest(request)) {
-      if (recaptchaToken == null || !recaptchaService.verifyRecaptcha(recaptchaToken)) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-      }
-    }
 
     var signUpCommand = SignUpCommandFromResourceAssembler
             .toCommandFromResource(signUpResource);
